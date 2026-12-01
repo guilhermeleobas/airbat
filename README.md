@@ -31,17 +31,3 @@ Drag `airbat.app` into `/Applications` to keep it.
 - Battery levels come from `system_profiler SPBluetoothDataType`.
 - Charging state comes from `pmset -g accps`. It doesn't say which bud is left or right, so if only one is charging the app guesses by battery level.
 
-## Icon
-
-The icon is drawn by `Icon/make_icon.swift`. To regenerate it:
-
-```sh
-cd Icon
-swift make_icon.swift icon.png
-mkdir airbat.iconset
-for s in 16 32 128 256 512; do
-  sips -z $s $s icon.png --out airbat.iconset/icon_${s}x${s}.png
-  sips -z $((s*2)) $((s*2)) icon.png --out airbat.iconset/icon_${s}x${s}@2x.png
-done
-iconutil -c icns airbat.iconset -o airbat.icns && rm -rf airbat.iconset
-```
